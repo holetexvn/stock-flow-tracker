@@ -114,6 +114,7 @@
         <li>Lệnh khớp phiên mở cửa (ATO) và đóng cửa (ATC) không có chiều chủ động nên không tính vào mua/bán chủ động.</li>
         <li>Không có dữ liệu nào nói thẳng lệnh nào do máy đặt. Hai luật trên chỉ nhận diện dấu hiệu thường gặp của lệnh chia nhỏ tự động: cùng khối lượng lặp lại dồn dập, hoặc lặp lại đều nhịp. Lệnh người đặt tay vẫn có thể bị lọc nhầm và ngược lại; hãy chỉnh ngưỡng để xem độ nhạy.</li>
         <li>Giá trị = giá khớp × khối lượng. Ròng = mua chủ động − bán chủ động.</li>
+        <li>Nguồn KBS gộp các lệnh khớp trong cùng một giây và cùng mức giá thành một dòng (tổng khối lượng vẫn khớp đúng với bảng giá). Vì vậy lệnh auto bắn nhiều lần trong cùng một giây có thể hiện ra như một lệnh lớn; luật 1 và 2 chủ yếu bắt các lệnh lặp lại qua nhiều giây.</li>
         <li>Nguồn chỉ trả khớp lệnh của phiên gần nhất, nên dữ liệu tuần/tháng được tích luỹ dần từ phiên 11/12/2026 trở đi.</li>
       </ul>
     </details>
@@ -121,7 +122,7 @@
 </main>
 
 <footer>
-  <p>Nguồn dữ liệu: khớp lệnh từng lệnh của KB Securities (KBS), lấy qua thư viện mã nguồn mở vnstock, dùng cho mục đích cá nhân, phi thương mại. <span id="rank-note"></span></p>
+  <p>Nguồn dữ liệu: khớp lệnh từng lệnh của KB Securities (KBS), lấy qua thư viện vnstock (giấy phép cá nhân, phi thương mại). <span id="rank-note"></span></p>
   <p><b>Thông tin chỉ để tham khảo, không phải khuyến nghị đầu tư.</b></p>
 </footer>
 <script src="app.js?v=2"></script>

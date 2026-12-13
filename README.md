@@ -16,7 +16,7 @@ Nguồn chỉ trả khớp lệnh của phiên gần nhất, nên phải chạy 
 ```
 
 Script chạy collector, commit dữ liệu mới và push; GitHub Pages tự đăng lại trong khoảng một phút.
-Biến `VNSTOCK_PYTHON` trỏ tới python có cài vnstock (mặc định là venv của dự án finreader trên Mac của Tùng).
+Biến `VNSTOCK_PYTHON` trỏ tới python có cài vnstock.
 
 ## Xem thử tại máy
 
