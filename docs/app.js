@@ -114,8 +114,9 @@ function svgEl(tag, attrs, text) {
 async function computeSym(sym) {
   const dates = state.manifest.dates[sym] || [];
   const days = [];
-  for (const date of dates) {
-    const ticks = await loadDay(sym, date);
+  const all = await Promise.all(dates.map(d => loadDay(sym, d)));
+  for (const [i, date] of dates.entries()) {
+    const ticks = all[i];
     const flagged = flagAuto(ticks, state.f);
     days.push({ date, ticks, flagged, agg: addDay(emptyAgg(), ticks, flagged) });
   }
@@ -126,6 +127,10 @@ async function renderOverview() {
   const tbody = document.querySelector("#overview tbody");
   const rows = [];
   let latest = "";
+  await Promise.all(state.manifest.symbols.map(s => {
+    const ds = state.manifest.dates[s.symbol] || [];
+    return ds.length ? loadDay(s.symbol, ds[ds.length - 1]) : null;
+  }));
   for (const s of state.manifest.symbols) {
     const dates = state.manifest.dates[s.symbol] || [];
     const date = dates[dates.length - 1];
