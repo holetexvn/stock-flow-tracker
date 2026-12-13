@@ -62,3 +62,6 @@ fieldset p { margin: 0; font-size: 13px; color: var(--muted); width: 100%; }
 footer { padding: 24px clamp(16px, 4vw, 48px) 40px; color: var(--muted); font-size: 13px; }
 footer p { margin: 4px 0; }
 .empty { color: var(--muted); font-size: 14px; padding: 12px 0; }
+
+main > * { min-width: 0; }
+@media (max-width: 600px) { .panel { padding: 14px; } .cards { grid-template-columns: 1fr 1fr; } .card .v { font-size: 18px; } }

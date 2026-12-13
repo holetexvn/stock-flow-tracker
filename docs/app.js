@@ -333,6 +333,10 @@ async function init() {
   bindFilters();
   const fromHash = location.hash.slice(1).toUpperCase();
   setSym(m.symbols.some(s => s.symbol === fromHash) ? fromHash : m.symbols[0].symbol);
+  window.addEventListener("hashchange", () => {
+    const h = location.hash.slice(1).toUpperCase();
+    if (h !== state.sym && m.symbols.some(s => s.symbol === h)) setSym(h);
+  });
 }
 
 init().catch(e => { document.body.prepend(el("p", { class: "empty" }, "Không tải được dữ liệu: " + e.message)); });
