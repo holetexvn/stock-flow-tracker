@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Dòng tiền thật · 10 mã vốn hoá lớn</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <div>
+    <h1>Dòng tiền thật</h1>
+    <p class="sub">Khối lượng mua/bán chủ động của 10 mã vốn hoá lớn nhất, trước và sau khi bỏ lệnh «auto».</p>
+  </div>
+  <p class="updated" id="updated"></p>
+</header>
+
+<main>
+  <section class="panel" aria-labelledby="ov-title">
+    <div class="panel-head">
+      <h2 id="ov-title">Toàn cảnh phiên <span id="ov-day"></span></h2>
+      <p class="hint">Bấm vào một mã để xem chi tiết.</p>
+    </div>
+    <div class="table-wrap">
+      <table id="overview">
+        <thead>
+          <tr>
+            <th>Mã</th>
+            <th class="num">Ròng gốc (tỷ đ)</th>
+            <th class="num">Ròng sau lọc (tỷ đ)</th>
+            <th class="num">Lệnh bị lọc</th>
+            <th>Chiều dòng tiền thật</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="panel" aria-labelledby="detail-title">
+    <div class="panel-head">
+      <h2 id="detail-title">Chi tiết <span id="d-sym"></span></h2>
+      <div class="controls">
+        <label>Mã
+          <select id="sym"></select>
+        </label>
+        <div class="seg" role="group" aria-label="Kỳ">
+          <button data-period="day" class="on">Ngày</button>
+          <button data-period="week">Tuần</button>
+          <button data-period="month">Tháng</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="cards" id="cards"></div>
+
+    <h3>Giá trị ròng theo <span id="period-label">ngày</span></h3>
+    <div class="legend"><span class="sw raw"></span>Gốc (mọi lệnh) <span class="sw real"></span>Sau lọc auto</div>
+    <div id="bars" class="chart"></div>
+
+    <h3>Khối lượng ròng cộng dồn trong phiên <span id="intra-day"></span></h3>
+    <div class="legend"><span class="sw raw"></span>Gốc <span class="sw real"></span>Sau lọc auto</div>
+    <div id="intra" class="chart"></div>
+
+    <div class="table-wrap">
+      <table id="periods">
+        <thead>
+          <tr>
+            <th>Kỳ</th>
+            <th class="num">Mua CĐ (cp)</th>
+            <th class="num">Bán CĐ (cp)</th>
+            <th class="num">Ròng gốc (tỷ đ)</th>
+            <th class="num">Mua CĐ sau lọc</th>
+            <th class="num">Bán CĐ sau lọc</th>
+            <th class="num">Ròng sau lọc (tỷ đ)</th>
+            <th class="num">% KL bị lọc</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="panel" aria-labelledby="f-title">
+    <div class="panel-head">
+      <h2 id="f-title">Bộ lọc lệnh auto</h2>
+      <button id="reset" class="ghost">Về mặc định</button>
+    </div>
+    <div class="filters">
+      <fieldset>
+        <legend><label><input type="checkbox" id="ruleA" checked> Luật 1: dồn dập cùng khối lượng</label></legend>
+        <p>Bỏ các lệnh cùng chiều, cùng khối lượng xuất hiện từ <b>N</b> lần trở lên trong cửa sổ <b>W</b> giây.</p>
+        <label>N (số lần) <input type="number" id="aN" min="2" max="50" step="1"></label>
+        <label>W (giây) <input type="number" id="aW" min="1" max="600" step="1"></label>
+      </fieldset>
+      <fieldset>
+        <legend><label><input type="checkbox" id="ruleB" checked> Luật 2: đều nhịp như máy</label></legend>
+        <p>Bỏ chuỗi từ <b>K</b> lệnh trở lên cùng chiều, cùng khối lượng mà khoảng cách giữa hai lệnh liền nhau gần như bằng nhau (lệch không quá <b>±T</b> giây, mỗi khoảng không quá <b>G</b> giây).</p>
+        <label>K (độ dài chuỗi) <input type="number" id="bK" min="3" max="50" step="1"></label>
+        <label>T (lệch, giây) <input type="number" id="bT" min="0" max="30" step="1"></label>
+        <label>G (khoảng tối đa, giây) <input type="number" id="bG" min="5" max="1800" step="5"></label>
+      </fieldset>
+      <fieldset>
+        <legend><label><input type="checkbox" id="ruleC"> Luật 3: bỏ lệnh nhỏ</label></legend>
+        <p>Bỏ mọi lệnh khớp có khối lượng không quá <b>L</b> cổ phiếu (tắt mặc định).</p>
+        <label>L (cp) <input type="number" id="cL" min="100" max="100000" step="100"></label>
+      </fieldset>
+    </div>
+    <details class="assume">
+      <summary>Giả định và cách tính</summary>
+      <ul>
+        <li>«Mua chủ động» là lệnh khớp do bên mua đặt giá khớp vào giá bán đang chờ; «bán chủ động» ngược lại. Cờ mua/bán lấy nguyên từ nguồn dữ liệu.</li>
+        <li>Lệnh khớp phiên mở cửa (ATO) và đóng cửa (ATC) không có chiều chủ động nên không tính vào mua/bán chủ động.</li>
+        <li>Không có dữ liệu nào nói thẳng lệnh nào do máy đặt. Hai luật trên chỉ nhận diện dấu hiệu thường gặp của lệnh chia nhỏ tự động: cùng khối lượng lặp lại dồn dập, hoặc lặp lại đều nhịp. Lệnh người đặt tay vẫn có thể bị lọc nhầm và ngược lại; hãy chỉnh ngưỡng để xem độ nhạy.</li>
+        <li>Giá trị = giá khớp × khối lượng. Ròng = mua chủ động − bán chủ động.</li>
+        <li>Nguồn chỉ trả khớp lệnh của phiên gần nhất, nên dữ liệu tuần/tháng được tích luỹ dần từ phiên 11/12/2026 trở đi.</li>
+      </ul>
+    </details>
+  </section>
+</main>
+
+<footer>
+  <p>Nguồn dữ liệu: khớp lệnh từng lệnh của KB Securities (KBS), lấy qua thư viện mã nguồn mở vnstock, dùng cho mục đích cá nhân, phi thương mại. <span id="rank-note"></span></p>
+  <p><b>Thông tin chỉ để tham khảo, không phải khuyến nghị đầu tư.</b></p>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>

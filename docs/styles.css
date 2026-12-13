@@ -1,0 +1,64 @@
+:root {
+  --bg: #0f1524;
+  --panel: #161e31;
+  --line: #26304a;
+  --text: #e8ecf4;
+  --muted: #94a0b8;
+  --buy: #2fbf71;
+  --sell: #e5484d;
+  --raw: #5b6b8c;
+  --real: #f5b83d;
+  --accent: #d01325;
+  font-family: Inter, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.5; }
+.top { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap;
+  padding: 28px clamp(16px, 4vw, 48px) 12px; }
+h1 { margin: 0; font-size: 28px; letter-spacing: -0.02em; }
+h1::after { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); margin-left: 6px; }
+h2 { margin: 0; font-size: 18px; }
+h3 { font-size: 14px; color: var(--muted); font-weight: 600; margin: 24px 0 6px; }
+.sub, .hint, .updated { margin: 4px 0 0; color: var(--muted); font-size: 14px; }
+main { padding: 0 clamp(16px, 4vw, 48px); display: grid; gap: 20px; }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 20px; }
+.panel-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+.controls { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+select, input[type=number] { background: var(--bg); color: var(--text); border: 1px solid var(--line); border-radius: 8px; padding: 6px 8px; font: inherit; }
+input[type=number] { width: 90px; }
+label { font-size: 14px; color: var(--muted); display: inline-flex; gap: 6px; align-items: center; }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.seg button, button.ghost { background: transparent; color: var(--muted); border: 0; padding: 6px 14px; font: inherit; cursor: pointer; }
+.seg button.on { background: var(--line); color: var(--text); }
+button.ghost { border: 1px solid var(--line); border-radius: 8px; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; }
+.card { border: 1px solid var(--line); border-radius: 10px; padding: 12px; }
+.card .k { color: var(--muted); font-size: 13px; }
+.card .v { font-size: 22px; font-weight: 650; font-variant-numeric: tabular-nums; }
+.card .s { color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; }
+.pos { color: var(--buy); } .neg { color: var(--sell); }
+.chart svg { width: 100%; height: auto; display: block; }
+.chart text { fill: var(--muted); font-size: 11px; }
+.legend { color: var(--muted); font-size: 13px; display: flex; gap: 10px; align-items: center; }
+.sw { display: inline-block; width: 12px; height: 12px; border-radius: 3px; }
+.sw.raw { background: var(--raw); } .sw.real { background: var(--real); }
+.table-wrap { overflow-x: auto; margin-top: 16px; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; }
+th, td { padding: 8px 10px; border-bottom: 1px solid var(--line); text-align: left; white-space: nowrap; }
+th { color: var(--muted); font-weight: 600; font-size: 13px; }
+.num { text-align: right; font-variant-numeric: tabular-nums; }
+#overview tbody tr { cursor: pointer; }
+#overview tbody tr:hover, #overview tbody tr.sel { background: rgba(255,255,255,0.04); }
+.dir { display: inline-flex; align-items: center; gap: 8px; }
+.bar { height: 8px; border-radius: 4px; display: inline-block; }
+.filters { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+fieldset { border: 1px solid var(--line); border-radius: 10px; padding: 12px; margin: 0; display: flex; flex-wrap: wrap; gap: 10px; align-content: flex-start; }
+legend { padding: 0 6px; }
+legend label { color: var(--text); font-weight: 600; }
+fieldset p { margin: 0; font-size: 13px; color: var(--muted); width: 100%; }
+.assume { margin-top: 16px; color: var(--muted); font-size: 14px; }
+.assume summary { cursor: pointer; color: var(--text); }
+footer { padding: 24px clamp(16px, 4vw, 48px) 40px; color: var(--muted); font-size: 13px; }
+footer p { margin: 4px 0; }
+.empty { color: var(--muted); font-size: 14px; padding: 12px 0; }

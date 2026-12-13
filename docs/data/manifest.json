@@ -1,0 +1,88 @@
+{
+ "symbols": [
+  {
+   "symbol": "VIC",
+   "name": "Vingroup",
+   "exchange": "HOSE"
+  },
+  {
+   "symbol": "VHM",
+   "name": "Vinhomes",
+   "exchange": "HOSE"
+  },
+  {
+   "symbol": "VCB",
+   "name": "Vietcombank",
+   "exchange": "HOSE"
+  },
+  {
+   "symbol": "CTG",
+   "name": "VietinBank",
+   "exchange": "HOSE"
+  },
+  {
+   "symbol": "BID",
+   "name": "BIDV",
+   "exchange": "HOSE"
+  },
+  {
+   "symbol": "TCB",
+   "name": "Techcombank",
+   "exchange": "HOSE"
+  },
+  {
+   "symbol": "VGI",
+   "name": "Viettel Global",
+   "exchange": "UPCoM"
+  },
+  {
+   "symbol": "VPB",
+   "name": "VPBank",
+   "exchange": "HOSE"
+  },
+  {
+   "symbol": "MBB",
+   "name": "MB Bank",
+   "exchange": "HOSE"
+  },
+  {
+   "symbol": "VPL",
+   "name": "Vinpearl",
+   "exchange": "HOSE"
+  }
+ ],
+ "dates": {
+  "VIC": [
+   "2026-12-11"
+  ],
+  "VHM": [
+   "2026-12-11"
+  ],
+  "VCB": [
+   "2026-12-11"
+  ],
+  "CTG": [
+   "2026-12-11"
+  ],
+  "BID": [
+   "2026-12-11"
+  ],
+  "TCB": [
+   "2026-12-11"
+  ],
+  "VGI": [
+   "2026-12-11"
+  ],
+  "VPB": [
+   "2026-12-11"
+  ],
+  "MBB": [
+   "2026-12-11"
+  ],
+  "VPL": [
+   "2026-12-11"
+  ]
+ },
+ "rankingNote": "10 mã vốn hoá lớn nhất thị trường theo bảng Simplize ngày 13/12/2026.",
+ "updatedAt": "2026-12-13T12:20:19+00:00"
+}
